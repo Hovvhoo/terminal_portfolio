@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terminal Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- The main terminal container. Theming classes will be applied here. -->
+    <div id="terminal" class="terminal theme-green">
+
+        <!-- Screen content holds the output and the input line -->
+        <div id="screen-content" class="screen-content">
+            <div id="output-area" class="output-area"></div>
+            <div id="prompt-line" class="prompt-line" style="visibility: hidden;">
+                <span id="prompt-text" class="prompt-text"></span>
+                <div class="command-input">
+                    <input type="text" id="userInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                </div>
+                 <div id="cursor" class="cursor"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden file input for the 'sudo upload' command -->
+    <input type="file" id="file-input" style="display: none;">
+
+    <!-- Modal structure for the 'open' command -->
+    <div id="modal-container" class="modal-container">
+        <div class="modal-content">
+            <span id="modal-close-button" class="modal-close-button">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

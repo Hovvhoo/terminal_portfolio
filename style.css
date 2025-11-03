@@ -1,0 +1,170 @@
+/* --- FONT IMPORT --- */
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+/* --- THEME & COLOR VARIABLES --- */
+:root {
+    /* Base CRT Effects */
+    --scanline-opacity: 0.15;
+    --vignette-intensity: 0.9;
+    --flicker-opacity: 0.05;
+
+    /* Default Theme: Green */
+    --primary-color: lime;
+    --glow-color: hsl(120, 100%, 75%);
+    --background-color: #0c0c0c;
+    --terminal-bg-color: rgba(0, 0, 0, 0.85);
+    --link-hover-bg: lime;
+    --link-hover-fg: #111;
+}
+
+.theme-amber {
+    --primary-color: #FFC400;
+    --glow-color: hsl(45, 100%, 75%);
+    --link-hover-bg: #FFC400;
+}
+
+.theme-blue {
+    --primary-color: #00BFFF;
+    --glow-color: hsl(195, 100%, 75%);
+    --link-hover-bg: #00BFFF;
+}
+
+/* --- GLOBAL STYLES --- */
+body {
+    background-color: var(--background-color);
+    color: var(--primary-color);
+    font-family: 'VT323', monospace;
+    font-size: 1.5rem;
+    margin: 0;
+    padding: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+/* --- CRT & TERMINAL CONTAINER --- */
+.terminal {
+    width: 100%;
+    max-width: 1000px;
+    height: 90vh;
+    max-height: 700px;
+    background-color: var(--terminal-bg-color);
+    border-radius: 8px;
+    border: 1px solid #333;
+    box-shadow: 0 0 5px var(--glow-color), 0 0 15px var(--glow-color), inset 0 0 10px var(--glow-color);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.3s ease; /* Smooth transition for theme changes */
+}
+
+/* CRT Scanlines Effect */
+.terminal::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,0) 0, rgba(0,0,0,0) 2px, rgba(255, 255, 255, var(--scanline-opacity)) 3px, rgba(255, 255, 255, var(--scanline-opacity)) 4px);
+    pointer-events: none;
+    animation: scanlines 5s linear infinite;
+}
+
+/* CRT Vignette Effect */
+.terminal::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, rgba(0,0,0,0) 0%, rgba(0,0,0,0.4) 70%, rgba(0,0,0,var(--vignette-intensity)) 100%);
+    box-shadow: inset 0 0 100px rgba(0,0,0,0.8);
+}
+
+@keyframes scanlines {
+    0% { background-position: 0 0; }
+    100% { background-position: 0 50px; }
+}
+
+/* --- SCREEN & TEXT STYLES --- */
+.screen-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    overflow-y: auto;
+    word-wrap: break-word;
+    /* The text itself has the glow and flicker */
+    text-shadow: 0 0 5px var(--glow-color);
+    animation: text-flicker 0.01s infinite alternate;
+}
+
+@keyframes text-flicker {
+    from { text-shadow: 0 0 5px var(--glow-color), 0 0 2px rgba(255,255,255,var(--flicker-opacity)); }
+    to { text-shadow: 0 0 5px var(--glow-color), 0 0 5px rgba(255,255,255,var(--flicker-opacity)); }
+}
+
+.output-area p, .output-area pre {
+    margin: 0;
+    line-height: 1.3;
+    white-space: pre-wrap; /* Ensures long lines wrap */
+}
+.output-area a { color: var(--primary-color); text-decoration: underline; }
+.output-area a:hover { background-color: var(--link-hover-bg); color: var(--link-hover-fg); text-decoration: none; }
+
+/* Styles for Neofetch command */
+.neofetch-grid { display: flex; }
+.neofetch-grid .ascii { margin-right: 2rem; white-space: pre; }
+.neofetch-grid .info .label { font-weight: bold; }
+
+/* --- PROMPT, INPUT, & CURSOR --- */
+.prompt-line { display: flex; align-items: center; }
+.prompt-text { margin-right: 0.5em; white-space: nowrap; }
+.command-input { flex-grow: 1; }
+
+#userInput {
+    background: transparent; border: none; color: var(--primary-color);
+    font-family: inherit; font-size: inherit;
+    width: 100%; outline: none; padding: 0;
+    text-shadow: inherit; /* Inherit the flicker/glow from parent */
+}
+
+.cursor {
+    width: 0.75em; height: 1.2em;
+    background-color: var(--primary-color);
+    display: inline-block;
+    vertical-align: middle;
+    box-shadow: 0 0 5px var(--glow-color);
+    animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+    from, to { background-color: transparent; }
+    50% { background-color: var(--primary-color); }
+}
+
+/* --- ACCESSIBILITY --- */
+@media (prefers-reduced-motion: reduce) {
+    .terminal::after, .screen-content, .cursor { animation: none; }
+}
+
+/* --- MODAL STYLES (Largely unchanged) --- */
+.modal-container {
+    display: none; position: fixed; z-index: 1000;
+    left: 0; top: 0; width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    justify-content: center; align-items: center;
+}
+.modal-content {
+    background-color: #1a1a1a; border: 1px solid var(--primary-color); padding: 20px;
+    width: 80%; max-width: 800px; max-height: 80vh;
+    overflow-y: auto; position: relative;
+    box-shadow: 0 0 20px var(--glow-color);
+}
+.modal-close-button {
+    color: #aaa; position: absolute; top: 10px; right: 20px;
+    font-size: 28px; font-weight: bold; cursor: pointer;
+}
+.modal-close-button:hover { color: white; }
+#modal-body img, #modal-body video { max-width: 100%; height: auto; display: block; }
+#modal-body pre { background-color: #111; color: #f0f0f0; padding: 1em; white-space: pre-wrap; word-wrap: break-word; }

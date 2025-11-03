@@ -1,0 +1,30 @@
+{
+  "type": "directory",
+  "children": {
+    "projects": {
+      "type": "directory",
+      "children": {
+        "this-portfolio.txt": {
+          "type": "code",
+          "path": "assets/this-portfolio.txt",
+          "description": "A summary of how this terminal portfolio was built."
+        },
+        "project-image.png": {
+            "type": "image",
+            "path": "assets/your-image-file.png",
+            "description": "A screenshot of my best project."
+        }
+      }
+    },
+    "about.txt": {
+      "type": "code",
+      "path": "assets/about.txt",
+      "description": "A little bit about me."
+    },
+    "linkedin": {
+      "type": "link",
+      "path": "https://www.linkedin.com/",
+      "description": "My LinkedIn profile."
+    }
+  }
+}
